@@ -5,7 +5,7 @@ app.get("/", (req, res) => {
 });
 
 //get a list of 5jokes
-app.get("/pokemons", (req, res) => {
+app.get("/api/pokemons", (req, res) => {
   const pokemons = [
     {
       id: 1,

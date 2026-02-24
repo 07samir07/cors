@@ -10,7 +10,7 @@ function App() {
 
   useEffect(() => {
     axios
-      .get("http://localhost:3000/pokemons")
+      .get("/api/pokemons")
       .then((response) => {
         setPokemons(response.data);
       })
@@ -23,11 +23,13 @@ function App() {
     <>
       <h1>hello there</h1>
       <p>POKEMONS:{pokemons.length}</p>
-      {jokes.map((pokemon, index) => {
-        <div key={pokemon.id}>
-          <h3>{pokemon.title}</h3>
-          <p>{pokemon.content}</p>
-        </div>;
+      {pokemons.map((pokemon, index) => {
+        return (
+          <div key={pokemon.id}>
+            <h3>{pokemon.title}</h3>
+            <p>{pokemon.content}</p>
+          </div>
+        );
       })}
     </>
   );
